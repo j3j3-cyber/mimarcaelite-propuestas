@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 26V7l11 11L27 7v19' fill='none' stroke='%23d83a12' stroke-width='6'/%3E%3C/svg%3E">
+<title>Mi Marca Elite · Propuesta 1, Metal líquido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfd5d8;--ink:#11181c;--soft:#3c484e;--hot:#d83a12}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);scroll-behavior:smooth}
+body{font:400 18px/1.5 "Mona Sans",sans-serif;color:var(--ink);overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#e6eaeb 0%,#cfd5d8 58%,#b4bdc2 100%)}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transition:opacity .3s}
+a{color:inherit}header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw}
+.logo{font-weight:700;font-stretch:125%;text-decoration:none;letter-spacing:-.02em}
+.cta{font:600 16px/1 "Mona Sans",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:15px 20px;text-decoration:none;cursor:pointer;transition:background .2s}
+.cta:hover{background:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+section{min-height:175svh;padding:0 4vw;display:flex;align-items:center}
+section>div{width:min(46vw,680px)}
+h1,h2{font-stretch:125%;font-weight:700;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.7vw,6rem)}h2{font-size:clamp(2.2rem,4.3vw,4.5rem)}
+p{margin-top:24px;max-width:34ch;font-size:clamp(1.05rem,1.35vw,1.35rem);color:var(--soft)}
+#inicio{min-height:125svh;align-items:flex-start;padding-top:24svh}#inicio .cta{display:inline-block;margin-top:32px}
+.r{justify-content:flex-end}
+dl{margin-top:36px}dl div{border-top:1px solid #11181c55;padding:20px 0;display:grid;grid-template-columns:11ch 1fr;gap:24px}
+dt{font-weight:700;font-stretch:115%;font-size:1.25rem;letter-spacing:-.02em}dd{margin:0;color:var(--soft)}
+#contacto{min-height:100svh;align-items:flex-end;padding-bottom:110px}#contacto>div{width:100%;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+#contacto .cta{font-size:20px;padding:22px 28px}.note{min-height:1.5em;margin-top:10px;font-size:1rem}
+@media(max-width:760px){section{align-items:center;padding:42svh 22px 0;min-height:165svh}section>div{width:100%}
+#inicio{min-height:100svh;align-items:flex-end;padding-top:0;padding-bottom:9svh}header{padding:16px 22px}dl div{grid-template-columns:1fr;gap:4px;padding:14px 0}h1{font-size:clamp(2.3rem,11vw,3.4rem)}p{margin-top:16px}
+#contacto{align-items:flex-end;padding-bottom:90px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><a class="logo" href="#inicio">Mi Marca Elite</a><a class="cta" href="#contacto">Hablemos</a></header>
+<main>
+<section id="inicio"><div><h1>Tu marca ya existe. Falta darle forma.</h1><p>Identidad, contenido y redes sociales para negocios que quieren que se les reconozca.</p><a class="cta" href="#contacto">Cuéntame tu proyecto</a></div></section>
+<section class="r"><div><h2>Primero juntamos las piezas.</h2><p>Lo que haces, a quién se lo haces y por qué te eligen. Todo lo que hoy está suelto pasa a ser una sola idea.</p></div></section>
+<section><div><h2>Luego esa idea se vuelve inconfundible.</h2><p>Un nombre, un signo, un tono. Lo bastante claro para que te reconozcan sin leer quién firma.</p></div></section>
+<section class="r" id="servicios"><div><h2>Y la ponemos a trabajar.</h2><dl>
+<div><dt>Identidad</dt><dd>Logotipo, colores, tipografía y una guía sencilla para usarlos bien.</dd></div>
+<div><dt>Redes</dt><dd>Calendario, diseño y publicación. Tú apruebas, nosotros nos ocupamos.</dd></div>
+<div><dt>Contenido</dt><dd>Foto, vídeo corto y textos que suenan a ti.</dd></div>
+<div><dt>Web</dt><dd>Una página rápida que convierte visitas en conversaciones.</dd></div></dl></div></section>
+<section id="contacto"><div><h2>¿Le damos forma?</h2><div><button class="cta" data-wa>Escribir por WhatsApp</button><p class="note" data-wa-note role="status"></p></div></div></section>
+</main>
+<script src="../common.js"></script>
+<script>
+const FS=`precision highp float;uniform vec2 res;uniform vec3 A[4];uniform vec3 B[4];uniform vec4 E[5];uniform float R,K,yaw,pit,zoom,T;uniform vec2 off;
+float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cap(vec3 p,vec3 a,vec3 b){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/(dot(d,d)+1e-5),0.,1.))-R;}
+float map(vec3 p){float d=1e3;for(int i=0;i<4;i++)d=sm(d,cap(p,A[i],B[i]),K);for(int i=0;i<5;i++)d=sm(d,length(p-E[i].xyz)-E[i].w,K);return d;}
+vec3 env(vec3 r){float g=mix(.16,.95,smoothstep(-.55,.75,r.y));vec3 c=vec3(g*.94,g*.98,g);
+c=mix(c,vec3(.03,.045,.055),smoothstep(.16,.04,abs(r.y+.08+.12*sin(r.x*2.4))));
+c+=1.1*smoothstep(.3,.2,abs(r.x-.45))*smoothstep(.15,.4,r.y);
+c=mix(c,vec3(.95,.24,.06),.85*smoothstep(.55,.95,-r.x)*smoothstep(-.7,-.1,r.y)*smoothstep(.75,.1,r.y));
+c=mix(c,vec3(.1,.28,.36),.6*smoothstep(-.35,-.9,r.y));return c;}
+mat3 rot(float y,float x){float c=cos(y),s=sin(y),d=cos(x),e=sin(x);return mat3(c,0,-s,0,1,0,s,0,c)*mat3(1,0,0,0,d,e,0,-e,d);}
+void main(){vec2 u=((gl_FragCoord.xy-.5*res)/res.y*4.2-off)/zoom;mat3 m=rot(yaw,pit);vec3 ro=m*vec3(0,0,7),rd=m*normalize(vec3(u,-7.));
+float t=3.6,d=1.,mn=1.;for(int i=0;i<72;i++){d=map(ro+rd*t);mn=min(mn,d);if(d<.002||t>10.5)break;t+=d*.92;}
+if(d>.008){gl_FragColor=vec4(0);return;}
+vec3 p=ro+rd*t;vec2 e=vec2(.003,-.003);vec3 n=normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
+n=normalize(n+.035*sin(p.yzx*5.+T));vec3 r=reflect(rd,n)*m;float f=pow(1.-max(dot(n,-rd),0.),4.);
+vec3 c=env(r)*mix(.9,1.15,f);c=pow(clamp(c,0.,1.),vec3(.9));gl_FragColor=vec4(c,1);}`;
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(P,'a'),2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(P,n),u={};['res','A','B','E','R','K','yaw','pit','zoom','T','off'].forEach(n=>u[n]=U(n));
+const M=[[-.95,-.95,0,-.95,.95,0],[-.95,.95,0,0,-.25,0],[0,-.25,0,.95,.95,0],[.95,.95,0,.95,-.95,0]];
+const sc=[[-.75,.85,.1],[.55,.45,.3],[-.25,-.55,.2],[.95,-.75,-.2]];
+const ex=[[-1.25,-.35,0,.19],[.15,1.25,0,.24],[1.35,.95,0,.13],[.35,-1.3,.2,.17],[-.95,-1.2,0,.11]];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let q=1,s=0,mx=0,my=0,tx=0,ty=0,last=0,slow=0;
+const fit=()=>{const d=1.5*q;cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)};addEventListener('resize',fit);fit();
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const secs=[...document.querySelectorAll('section')];
+const prog=()=>{const y=scrollY+innerHeight/2;let c=secs.map(e=>e.offsetTop+e.offsetHeight/2);c[0]=innerHeight/2;c[4]=document.documentElement.scrollHeight-innerHeight/2;for(let i=0;i<4;i++)if(y<c[i+1])return i+Math.max(0,(y-c[i])/(c[i+1]-c[i]));return 4};
+const L=(a,b,t)=>a+(b-a)*t,key=(k,s)=>{const i=Math.min(3,Math.floor(s)),t=Math.max(0,Math.min(1,(s-i-.34)/.32)),e=t*t*(3-2*t);return L(k[i],k[i+1],e)};
+function draw(ms){const dt=ms-last;last=ms;if(dt>45&&dt<400)slow++;else slow=Math.max(0,slow-1);if(slow>12&&q>.4){q*=.75;slow=0;fit()}
+const T=still?2:ms/1000,g=still?1:1-Math.exp(-Math.min(dt,400)/110);s+=(prog()-s)*g;mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+const join=key([0,1,1,1,1],s),form=key([0,0,1,1,1],s),a=[],b=[],e=[];
+for(let i=0;i<4;i++)for(let j=0;j<3;j++){const w=.13*Math.sin(T*.7+i*2.1+j*1.7),free=L(sc[i][j]+w,.42*Math.sin(T*.6+i*1.57+j*1.57)*(j<2?1:.6),join);a.push(L(free,M[i][j],form));b.push(L(free,M[i][j+3],form))}
+ex.forEach((x,i)=>{for(let j=0;j<3;j++)e.push(L(x[j]+.16*Math.sin(T*.55+i*1.9+j*2.2),0,join)*(1-form)+form*(j==1?-.25:0));e.push(L(x[3],.05,join))});
+const mob=innerWidth<=760;const sr=secs[3].firstElementChild.getBoundingClientRect();cv.style.opacity=mob&&sr.top<innerHeight*.3&&sr.bottom>innerHeight*.35?0:1;[1,2].forEach(i=>{const e=secs[i].firstElementChild,a=.4;e.style.opacity=mob?Math.max(0,Math.min(1,(e.getBoundingClientRect().top/innerHeight-a)/.1)):1});const asp=innerWidth/innerHeight;
+gl.uniform2f(u.res,cv.width,cv.height);gl.uniform3fv(u.A,a);gl.uniform3fv(u.B,b);gl.uniform4fv(u.E,e);
+gl.uniform1f(u.R,L(key([.43,.72,.27,.27,.27],s),.27,form));gl.uniform1f(u.K,key([.55,.7,.16,.16,.16],s));
+gl.uniform1f(u.yaw,mx*.7+key([0,.4,-.45,.5,0],s)+.12*Math.sin(T*.4));gl.uniform1f(u.pit,-my*.4+.06*Math.sin(T*.5));
+gl.uniform1f(u.zoom,mob?key([.7,.58,.6,.36,.62],s):key([1.12,1.15,1.15,.95,1.2],s));
+gl.uniform2f(u.off,mob?0:asp*key([1.02,-1,1.05,-1.1,0],s),mob?key([.85,.85,.9,1.45,.4],s):key([0,0,0,0,.42],s));gl.uniform1f(u.T,T*.6);
+gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);if(still)addEventListener('scroll',()=>requestAnimationFrame(draw));
+}
+</script></body></html>
